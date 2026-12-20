@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Meeting Room</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Join Screen -->
+        <div id="join-screen" class="screen active">
+            <div class="card">
+                <h1>Interview Room</h1>
+                <div class="form-group">
+                    <label for="username">Your Name</label>
+                    <input type="text" id="username" placeholder="Enter your name" required>
+                </div>
+                
+                <!-- Role Selection -->
+                <div class="role-selection">
+                    <h3>I am:</h3>
+                    <div class="role-buttons">
+                        <button type="button" class="role-btn active" data-role="interviewer">
+                            <span class="role-icon">👔</span>
+                            <span class="role-title">Interviewer</span>
+                            <span class="role-desc">Create a new interview room</span>
+                        </button>
+                        <button type="button" class="role-btn" data-role="candidate">
+                            <span class="role-icon">🎓</span>
+                            <span class="role-title">Candidate</span>
+                            <span class="role-desc">Join an existing room</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="room-id"><span id="room-label">Room ID (will be generated)</span></label>
+                    <input type="text" id="room-id" placeholder="Room ID" required>
+                </div>
+                <div class="button-group">
+                    <button id="join-btn" class="btn btn-primary">Create Interview Room</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meeting Screen -->
+        <div id="meeting-screen" class="screen">
+            <div class="meeting-header">
+                <div class="header-info">
+                    <div class="info-card">
+                        <span class="info-icon">🏠</span>
+                        <div class="info-content">
+                            <span class="info-label">Room ID</span>
+                            <span id="room-name" class="info-value"></span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">👤</span>
+                        <div class="info-content">
+                            <span class="info-label">Your Role</span>
+                            <span id="user-role" class="info-value"></span>
+                        </div>
+                    </div>
+                </div>
+                <button id="leave-btn" class="btn btn-danger btn-leave">
+                    <span class="btn-icon">🚪</span>
+                    <span class="btn-text">End Interview</span>
+                </button>
+            </div>
+
+            <div class="video-container">
+                <!-- Local video -->
+                <div class="video-wrapper local-video">
+                    <video id="local-video" autoplay muted playsinline></video>
+                    <div class="video-label">You</div>
+                </div>
+                
+                <!-- Remote videos will be added here dynamically -->
+                <div id="remote-videos"></div>
+            </div>
+
+            <div class="controls">
+                <button id="toggle-audio" class="control-btn active">
+                    <span class="icon">🎤</span>
+                    <span class="label">Mute</span>
+                </button>
+                <button id="toggle-video" class="control-btn active">
+                    <span class="icon">📹</span>
+                    <span class="label">Stop Video</span>
+                </button>
+                <button id="share-screen" class="control-btn">
+                    <span class="icon">🖥️</span>
+                    <span class="label">Share Screen</span>
+                </button>
+            </div>
+
+            <!-- Transcript Panel (Only for Interviewer) -->
+            <div id="transcript-panel" class="transcript-panel hidden">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <h3>🎙️ Live AI Detection Monitor</h3>
+                        <p class="panel-subtitle">Real-time analysis of candidate responses</p>
+                    </div>
+                    <div class="status-indicators">
+                        <span class="status-indicator listening" id="transcription-status">
+                            <span class="pulse-dot"></span>
+                            Listening
+                        </span>
+                        <span class="detection-stats" id="detection-stats">
+                            <span class="stat-item">
+                                <span class="stat-value" id="total-responses">0</span>
+                                <span class="stat-label">Responses</span>
+                            </span>
+                            <span class="stat-item warning">
+                                <span class="stat-value" id="ai-detected">0</span>
+                                <span class="stat-label">AI Detected</span>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class="transcript-content" id="transcript-content">
+                    <div class="transcript-empty">
+                        <div class="empty-icon">👂</div>
+                        <p>Waiting for candidate responses...</p>
+                        <small>Speech will be transcribed and analyzed in real-time</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <!-- STT Configuration -->
+    <script src="{{ url_for('static', filename='js/stt-config.js') }}"></script>
+    <!-- Deepgram STT (optional - for better accuracy) -->
+    <script src="{{ url_for('static', filename='js/deepgram-stt.js') }}"></script>
+    <!-- Main application -->
+    <script src="{{ url_for('static', filename='js/meeting.js') }}"></script>
+</body>
+</html>

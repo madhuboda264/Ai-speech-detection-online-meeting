@@ -1,0 +1,12 @@
+# Cloud deployment requirements — uses CPU-only PyTorch (torch installed separately in Dockerfile)
+# Do NOT install this locally if you run app.py directly; use the normal requirements.txt
+
+Flask==3.0.0
+Flask-SocketIO==5.3.5
+python-socketio==5.10.0
+eventlet==0.33.3
+transformers==4.35.0
+numpy==1.26.4
+requests>=2.31.0
+sentencepiece>=0.1.99
+accelerate>=0.24.0
